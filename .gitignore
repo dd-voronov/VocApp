@@ -25,3 +25,4 @@ vocapp-dev-cert.pem
 # Internal working docs — not part of the public project
 docs/SESSION-HANDOFF.md
 docs/BACKLOG.md
+docs/Roadmap/
