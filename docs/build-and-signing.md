@@ -55,6 +55,22 @@ The first time codesign uses the key, macOS shows a **"codesign wants to sign us
 security set-key-partition-list -S apple-tool:,apple: -s -k "<your-login-password>" ~/Library/Keychains/login.keychain-db
 ```
 
+## The .dmg installer (needs an interactive GUI session)
+
+`npm run tauri build` produces two artifacts under `src-tauri/target/release/bundle/`: the `.app` (`macos/VocApp.app`) and a styled `.dmg` installer (`dmg/VocApp_<version>_aarch64.dmg`). The `.dmg` is the one-click download you attach to a GitHub Release.
+
+Tauri builds the `.dmg` with `bundle_dmg.sh`, which mounts a scratch image and runs a **Finder-prettifying AppleScript** (`osascript` driving Finder) to lay out the installer window — icon positions, background, and the drag-to-`Applications` target. That step needs two things a plain background shell doesn't have: a **real GUI login session** (the AppleScript drives Finder, which only exists on an interactive desktop) and **Automation permission** to control Finder (the first run prompts *"… wants to control Finder"* under System Settings → Privacy & Security → Automation — grant it once).
+
+So run the release build from a **normal interactive terminal in your desktop session**. In a headless or backgrounded shell the AppleScript step fails and `bundle_dmg.sh` aborts with an opaque `error running bundle_dmg.sh`; the `.app` is still produced, only the `.dmg` is lost. (Same class of trap as the codesign keychain prompt above — an invisible GUI dialog stalling a non-interactive build.)
+
+Verify the finished image:
+
+```bash
+DMG=src-tauri/target/release/bundle/dmg/VocApp_0.4.0_aarch64.dmg
+codesign --verify --strict "$DMG"   # signed with "VocApp Dev"
+hdiutil verify "$DMG"               # checksum VALID
+```
+
 ## Install a local build over /Applications
 
 ```bash
