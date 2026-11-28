@@ -57,7 +57,9 @@ SM-2 variant, three-way grade (`again` / `hard` / `good`), one schedule per card
 
 `review_log` keeps full history (`correct` = not-again), so the algorithm can be swapped
 (e.g. FSRS) without schema loss. The frontend re-queues missed cards within a run; only the
-first grade per card per run hits the engine.
+first grade per card per run hits the engine. The in-run re-queue is intended behavior (a study
+session spans several runs); the +1-day lapse due date is what keeps a lapsed review card out of
+the next run.
 
 ## Media pipeline & rendering invariants
 
@@ -81,6 +83,9 @@ them as `<img|audio data-media="name">`, resolved to Tauri asset-protocol URLs a
 AX first (`kAXSelectedTextAttribute`; empty-success treated as failure), then fallback: wait
 for hotkey modifiers to release → synthetic ⌘C via `CGEvent` (covered by the Accessibility
 grant) → detect via `NSPasteboard.changeCount()` → read & restore the clipboard.
+
+`open_popup` never seeds the lookup input from a clipboard image (`clipboard_has_image`
+guard) — pasting an image into it freezes the app.
 
 ## Lookup (`lookup.rs`)
 

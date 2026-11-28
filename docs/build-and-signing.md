@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Rust (rustup, stable)
+- Rust (rustup, stable) — `cargo` lives in `~/.cargo/bin`, which isn't on `PATH` by default
 - Node 20+ / npm
 - macOS with Xcode Command Line Tools
 

@@ -8,7 +8,7 @@ A macOS menu-bar app for capturing, translating/explaining, and learning vocabul
 - Shows term, transcription, 🔊 TTS, translations grouped by part of speech with checkboxes, definition, synonyms, examples. English words get definition + Ru translation side by side; the Definition panel is toggleable.
 - The lookup input is only seeded when the capture reads like a vocabulary term — a clipboard/selection that is multi-line, a link, or over ~80 chars opens the popup empty instead. A clipboard image is left alone (the input isn't seeded); paste it directly into a Front/Back or Cloze card, where it renders scaled to fit the editor.
 - **⌃⌘S** saves the checked entries and closes; each entry section has a deck picker (filtered by language pair, sticky last-used). **⌃⌘X** swaps the language pair and retranslates back (the first translation becomes the new query).
-- Always-on-top; never auto-hides on focus loss; always opens on the Translate tab. A lookup failure never costs the word — a bare term card can always be saved.
+- Always-on-top; never auto-hides on focus loss — closes only via ⌃⌘T, ⌃⌘S, Save, ✕ or Esc; always opens on the Translate tab. A lookup failure never costs the word — a bare term card can always be saved.
 - Hotkeys are rebindable in Settings.
 
 ## Main window tabs
@@ -56,7 +56,7 @@ A structured layer for multi-field content: **Collection** (named attribute sche
 
 ## QuizApp export
 
-Collections shaped for the iPad game (front/back faces + name_ru/en/es) show a **Build QuizApp package** button → a `.quizpack.zip` (manifest + items.csv + assets) for AirDrop to QuizApp, the separate SwiftUI iPad app (`Projects/QuizApp/`). The package format contract lives in [ARCHITECTURE.md](ARCHITECTURE.md).
+Collections shaped for the iPad game (front/back faces + name_ru/en/es) show a **Build QuizApp package** button → a `.quizpack.zip` (manifest + items.csv + assets) for AirDrop to QuizApp, the separate SwiftUI iPad app (`Projects/QuizApp/`). Quiz collections are authored with the `create-quiz-collection` skill into `~/Documents/VocApp/Collections/<Name>/` (portable folder format) and brought in via **Import folder**. The package format contract lives in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Reminders, stats, settings
 
